@@ -1,11 +1,18 @@
 ---
 name: branch-and-pr
-description: "Repository-selected single or stacked PR workflow, including review feedback. Load before the first commit for changes requiring a PR or when addressing PR review comments. Replaces overlapping PR procedures, subject to repository requirements."
-version: "1.9.0"
+description: "Repository-selected single or stacked PR workflow, diff and PR review, and review feedback. Use before the first commit for changes requiring a PR, when reviewing or summarizing a diff or PR, or when addressing PR review comments."
+version: "1.10.0"
 category: workflow
 ---
 
 # Branch and PR Workflow
+
+## Reviewing or summarizing a diff
+
+For a requested diff/PR review or summary, use [diff review](references/diff-review.md).
+Use its [HTML template](templates/diff-review.html) only when an HTML report is requested;
+do not create a report, propose pivots, post comments, or alter the PR by default.
+For feedback implementation, use [review feedback](references/review-feedback.md).
 
 ## 0. Resolve guidance and choose a path
 

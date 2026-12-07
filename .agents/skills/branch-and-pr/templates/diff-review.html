@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[PR or diff] · Review brief</title>
+  <style>
+    :root { color-scheme:light; --ink:#172b2b; --paper:#f5f2e9; --line:#c9d0c6; --muted:#52645f; --green:#245d4e; --amber:#87570c; --red:#9f352c }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Georgia,serif }
+    a { color:inherit; text-decoration-color:#8aaca0; text-underline-offset:3px; overflow-wrap:anywhere }
+    :focus-visible { outline:3px solid #d88a36; outline-offset:3px }
+    .wrap { max-width:1420px; margin:auto; padding:0 clamp(20px,4vw,64px) }
+    header { background:#173832; color:#f8f6ec; padding:28px 0 52px }
+    .mast,.label,.number,.badge,.path,button,#result { font-family:"Courier New",monospace }
+    .mast,.label { font-size:11px; font-weight:bold; text-transform:uppercase; letter-spacing:.13em }
+    .mast { border-bottom:1px solid #ffffff43; padding-bottom:18px }
+    h1 { font-size:clamp(42px,6vw,82px); line-height:1; letter-spacing:-.05em; font-weight:normal; max-width:900px; margin:40px 0 22px }
+    .lead { max-width:760px; color:#d5e4da; font-size:20px }
+    .meta { color:#d5e4da; font-size:14px }
+    section { padding:50px 0; border-bottom:1px solid var(--line) }
+    .section-head { display:grid; grid-template-columns:200px 1fr; gap:24px; margin-bottom:28px }
+    .label { color:var(--green); padding-top:9px }
+    h2 { font-size:clamp(30px,3.8vw,48px); line-height:1.08; letter-spacing:-.04em; font-weight:normal; margin:0 }
+    h3 { margin:0 0 10px; font-size:21px; line-height:1.2; font-weight:normal }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+    .panel,.card { background:#fffdf8; border:1px solid var(--line); padding:22px; min-width:0 }
+    .panel p,.card p { font-size:15px; margin:0 0 14px }
+    .panel p:last-child,.card p:last-child { margin-bottom:0 }
+    .number { display:block; font-size:11px; color:var(--green); margin-bottom:14px }
+    .small { color:var(--muted); font-size:14px }
+    .controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:16px }
+    button { font-size:12px; font-weight:bold; border:1px solid #8a9b91; background:transparent; color:var(--ink); padding:11px 15px; cursor:pointer }
+    button:hover { background:#e2e8de }
+    button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:#fff }
+    #result { margin-left:auto; font-size:12px; color:var(--muted) }
+    .card { border-top:4px solid var(--risk); display:flex; flex-direction:column; gap:14px }
+    .card[hidden] { display:none }
+    .card[data-risk="high"] { --risk:var(--red); --tint:#fae8e4 }
+    .card[data-risk="medium"] { --risk:var(--amber); --tint:#f6ecd7 }
+    .card[data-risk="low"] { --risk:var(--green); --tint:#e1eee5 }
+    .badge { align-self:flex-start; color:var(--risk); background:var(--tint); padding:5px 8px; font-size:11px; font-weight:bold; text-transform:uppercase }
+    .path { font-size:13px; font-weight:bold; line-height:1.5; overflow-wrap:anywhere; margin:0 }
+    .question { border-top:1px solid #e1e4dc; padding-top:12px; margin-top:auto!important }
+    .question strong { display:block; color:var(--muted); font:700 10px "Courier New",monospace; text-transform:uppercase; letter-spacing:.1em; margin-bottom:6px }
+    dl { margin:0 }
+    dt { color:var(--green); font:700 10px "Courier New",monospace; text-transform:uppercase; letter-spacing:.1em; margin:14px 0 5px }
+    dd { margin:0; font-size:14px }
+    @media (max-width:950px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)) } .section-head { grid-template-columns:1fr; gap:8px } }
+    @media (max-width:650px) { .grid { grid-template-columns:1fr } section { padding:38px 0 } #result { width:100%; margin:8px 0 0 } }
+    @media print { header { color:#000; background:none } .lead,.meta { color:#000 } button { display:none } .card,.panel { break-inside:avoid } }
+  </style>
+</head>
+<body>
+<!-- Replace bracketed placeholders with escaped evidence. Copy cards as needed; remove optional sections not requested. -->
+<header><div class="wrap">
+  <div class="mast">[Repository] / Review brief</div>
+  <h1>[Concise review headline]</h1>
+  <p class="lead">[One-sentence statement of the change and its significance.]</p>
+  <p class="meta">[PR or diff link] · [Base SHA] → [Head SHA] · [Snapshot date]</p>
+</div></header>
+<main class="wrap">
+  <section aria-labelledby="summary">
+    <div class="section-head"><div class="label">01 / Executive summary</div><h2 id="summary">[What changed and why]</h2></div>
+    <p>[Summarize behavior, scope, limitations, and the most important review priority.]</p>
+  </section>
+  <section aria-labelledby="impact">
+    <div class="section-head"><div class="label">02 / Impact</div><h2 id="impact">[Affected components and architecture]</h2></div>
+    <div class="grid">
+      <article class="panel"><h3>[Package or component]</h3><p>[Changed responsibilities and dependencies.]</p></article>
+      <article class="panel"><h3>[Architectural trade-off]</h3><p>[Consequences, complexity, or contradiction supported by evidence.]</p></article>
+      <article class="panel"><h3>[Operational impact]</h3><p>[Consistency, migration, performance, or other relevant constraints.]</p></article>
+    </div>
+  </section>
+  <!-- Optional: remove this section unless alternatives were requested. Duplicate the panel for 2–5 independent pivots. -->
+  <section aria-labelledby="pivots">
+    <div class="section-head"><div class="label">03 / Potential pivots</div><h2 id="pivots">[Alternatives worth considering]</h2></div>
+    <p class="small">[State the estimate baseline, included work, assumptions, uncertainty, and whether alternatives are independent.]</p>
+    <div class="grid">
+      <article class="panel">
+        <span class="number">01 / [Theme]</span><h3>[Pivot]</h3><p>[Proposed change and preserved or changed guarantees.]</p>
+        <dl><dt>Impact areas</dt><dd>[Affected components]</dd><dt>Pros</dt><dd>[Benefits]</dd><dt>Cons</dt><dd>[Costs and risks]</dd><dt>Estimated net code</dt><dd>[Rough range and rationale]</dd></dl>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="files">
+    <div class="section-head"><div class="label">04 / File-by-file</div><h2 id="files">The review queue.</h2></div>
+    <div class="controls" role="group" aria-label="Filter files by review risk">
+      <button type="button" data-filter="all" aria-pressed="true">All files</button>
+      <button type="button" data-filter="high" aria-pressed="false">High</button>
+      <button type="button" data-filter="medium" aria-pressed="false">Medium</button>
+      <button type="button" data-filter="low" aria-pressed="false">Low</button>
+      <span id="result" aria-live="polite"></span>
+    </div>
+    <p class="small">Risk is a review-priority judgment, not a confirmed defect. Links identify the reviewed revision; deleted lines use the base revision.</p>
+    <noscript><p>JavaScript is required for filtering; all file cards remain visible.</p></noscript>
+    <div class="grid" id="cards">
+      <!-- Replace this illustrative card and duplicate it for every changed file. Match badge text to data-risk. -->
+      <article class="card" data-risk="medium">
+        <span class="badge">Medium risk</span>
+        <h3 class="path">[path/to/file]</h3>
+        <p>[Change summary.]</p>
+        <p><a href="[revision-pinned-line-URL]">[Line number]</a> · [Why to inspect it.]</p>
+        <p class="question"><strong>Question for the author</strong>[Specific, evidence-based question?]</p>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="evidence">
+    <div class="section-head"><div class="label">05 / Evidence &amp; scope</div><h2 id="evidence">What was verified.</h2></div>
+    <p>[Separate author-reported tests from independent checks; state unverified behavior and review coverage limits.]</p>
+  </section>
+</main>
+<script>
+  const cards = [...document.querySelectorAll("#cards .card")];
+  const buttons = [...document.querySelectorAll("[data-filter]")];
+  const result = document.getElementById("result");
+  function filter(risk) {
+    let visible = 0;
+    for (const card of cards) {
+      card.hidden = risk !== "all" && card.dataset.risk !== risk;
+      if (!card.hidden) visible++;
+    }
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.filter === risk));
+    result.textContent = visible + " of " + cards.length + " files";
+  }
+  for (const button of buttons) button.addEventListener("click", () => filter(button.dataset.filter));
+  filter("all");
+</script>
+</body>
+</html>
