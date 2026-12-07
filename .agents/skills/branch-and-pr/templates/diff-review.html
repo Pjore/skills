@@ -12,7 +12,7 @@
     :focus-visible { outline:3px solid #d88a36; outline-offset:3px }
     .wrap { max-width:1420px; margin:auto; padding:0 clamp(20px,4vw,64px) }
     header { background:#173832; color:#f8f6ec; padding:28px 0 52px }
-    .mast,.label,.number,.badge,.path,button,#result { font-family:"Courier New",monospace }
+    .mast,.label,.number,.badge,button,#result { font-family:"Courier New",monospace }
     .mast,.label { font-size:11px; font-weight:bold; text-transform:uppercase; letter-spacing:.13em }
     .mast { border-bottom:1px solid #ffffff43; padding-bottom:18px }
     h1 { font-size:clamp(42px,6vw,82px); line-height:1; letter-spacing:-.05em; font-weight:normal; max-width:900px; margin:40px 0 22px }
@@ -40,7 +40,7 @@
     .card[data-risk="medium"] { --risk:var(--amber); --tint:#f6ecd7 }
     .card[data-risk="low"] { --risk:var(--green); --tint:#e1eee5 }
     .badge { align-self:flex-start; color:var(--risk); background:var(--tint); padding:5px 8px; font-size:11px; font-weight:bold; text-transform:uppercase }
-    .path { font-size:13px; font-weight:bold; line-height:1.5; overflow-wrap:anywhere; margin:0 }
+    .card h3 { margin:0 }
     .question { border-top:1px solid #e1e4dc; padding-top:12px; margin-top:auto!important }
     .question strong { display:block; color:var(--muted); font:700 10px "Courier New",monospace; text-transform:uppercase; letter-spacing:.1em; margin-bottom:6px }
     dl { margin:0 }
@@ -52,7 +52,7 @@
   </style>
 </head>
 <body>
-<!-- Replace bracketed placeholders with escaped evidence. Copy cards as needed; remove optional sections not requested. -->
+<!-- Replace bracketed placeholders with escaped evidence. Copy cards as needed; remove unused optional sections and renumber. -->
 <header><div class="wrap">
   <div class="mast">[Repository] / Review brief</div>
   <h1>[Concise review headline]</h1>
@@ -65,17 +65,54 @@
     <p>[Summarize behavior, scope, limitations, and the most important review priority.]</p>
   </section>
   <section aria-labelledby="impact">
-    <div class="section-head"><div class="label">02 / Impact</div><h2 id="impact">[Affected components and architecture]</h2></div>
+    <div class="section-head"><div class="label">02 / Impact</div><h2 id="impact">[Affected components]</h2></div>
     <div class="grid">
       <article class="panel"><h3>[Package or component]</h3><p>[Changed responsibilities and dependencies.]</p></article>
-      <article class="panel"><h3>[Architectural trade-off]</h3><p>[Consequences, complexity, or contradiction supported by evidence.]</p></article>
-      <article class="panel"><h3>[Operational impact]</h3><p>[Consistency, migration, performance, or other relevant constraints.]</p></article>
+      <article class="panel"><h3>[Package or component]</h3><p>[Changed responsibilities and dependencies.]</p></article>
+    </div>
+  </section>
+  <section aria-labelledby="architecture">
+    <div class="section-head"><div class="label">03 / Project architecture</div><h2 id="architecture">[System-wide impact and trade-offs]</h2></div>
+    <p class="small">Assess platform consequences separately from acceptance criteria. Identify requirements conflicts without dismissing otherwise valuable alternatives.</p>
+    <div class="grid">
+      <article class="panel"><h3>[Architectural decision]</h3><p>[Evidence, benefits, costs and affected boundaries or future consumers.]</p></article>
+      <article class="panel"><h3>[Operational consequence]</h3><p>[Consistency, migration, performance, or other relevant platform constraints.]</p></article>
+    </div>
+  </section>
+  <!-- Optional: keep when requirements comparison is requested; cite the issue, plan or agreed source. -->
+  <section aria-labelledby="expectations">
+    <div class="section-head"><div class="label">04 / Expectation vs implementation</div><h2 id="expectations">[Requirements versus delivery]</h2></div>
+    <p class="small">[Link the source, state review limitations and distinguish implementation evidence from independent verification.]</p>
+    <div class="grid">
+      <article class="panel"><h3>[Expectation]</h3><p><strong>Expected:</strong> [Sourced criterion.]</p><p><strong>Implemented:</strong> [Observed behavior, evidence link and any gap or unverified aspect.]</p></article>
+    </div>
+  </section>
+  <section aria-labelledby="risks">
+    <div class="section-head"><div class="label">05 / Risks &amp; gaps</div><h2 id="risks">The review queue.</h2></div>
+    <div class="controls" role="group" aria-label="Filter risks by level">
+      <button type="button" data-filter="all" aria-pressed="true">All risks</button>
+      <button type="button" data-filter="high" aria-pressed="false">High</button>
+      <button type="button" data-filter="medium" aria-pressed="false">Medium</button>
+      <button type="button" data-filter="low" aria-pressed="false">Low</button>
+      <span id="result" aria-live="polite"></span>
+    </div>
+    <p class="small">Risk is a review-priority judgment, not a confirmed defect. Links identify the reviewed revision; deleted lines use the base revision.</p>
+    <noscript><p>JavaScript is required for filtering; all risk cards remain visible.</p></noscript>
+    <div class="grid" id="cards">
+      <!-- Replace and duplicate by risk topic; for requested file-by-file coverage, adapt cards and labels to include every changed file. Match badge text to data-risk. -->
+      <article class="card" data-risk="medium">
+        <span class="badge">Medium risk</span>
+        <h3>[Risk or gap]</h3>
+        <p>[Evidence-based impact and any uncertainty.]</p>
+        <p><a href="[revision-pinned-line-URL]">[Line number]</a> · [Why to inspect it.]</p>
+        <p class="question"><strong>Question for the author</strong>[Specific, evidence-based question?]</p>
+      </article>
     </div>
   </section>
   <!-- Optional: remove this section unless alternatives were requested. Duplicate the panel for 2–5 independent pivots. -->
   <section aria-labelledby="pivots">
-    <div class="section-head"><div class="label">03 / Potential pivots</div><h2 id="pivots">[Alternatives worth considering]</h2></div>
-    <p class="small">[State the estimate baseline, included work, assumptions, uncertainty, and whether alternatives are independent.]</p>
+    <div class="section-head"><div class="label">06 / Potential pivots</div><h2 id="pivots">[Alternatives worth considering]</h2></div>
+    <p class="small">[State the estimate baseline, included work, assumptions, uncertainty, and whether alternatives are independent. Identify requirement conflicts and decisions needed; don't dismiss alternatives solely for a conflict.]</p>
     <div class="grid">
       <article class="panel">
         <span class="number">01 / [Theme]</span><h3>[Pivot]</h3><p>[Proposed change and preserved or changed guarantees.]</p>
@@ -83,30 +120,8 @@
       </article>
     </div>
   </section>
-  <section aria-labelledby="files">
-    <div class="section-head"><div class="label">04 / File-by-file</div><h2 id="files">The review queue.</h2></div>
-    <div class="controls" role="group" aria-label="Filter files by review risk">
-      <button type="button" data-filter="all" aria-pressed="true">All files</button>
-      <button type="button" data-filter="high" aria-pressed="false">High</button>
-      <button type="button" data-filter="medium" aria-pressed="false">Medium</button>
-      <button type="button" data-filter="low" aria-pressed="false">Low</button>
-      <span id="result" aria-live="polite"></span>
-    </div>
-    <p class="small">Risk is a review-priority judgment, not a confirmed defect. Links identify the reviewed revision; deleted lines use the base revision.</p>
-    <noscript><p>JavaScript is required for filtering; all file cards remain visible.</p></noscript>
-    <div class="grid" id="cards">
-      <!-- Replace this illustrative card and duplicate it for every changed file. Match badge text to data-risk. -->
-      <article class="card" data-risk="medium">
-        <span class="badge">Medium risk</span>
-        <h3 class="path">[path/to/file]</h3>
-        <p>[Change summary.]</p>
-        <p><a href="[revision-pinned-line-URL]">[Line number]</a> · [Why to inspect it.]</p>
-        <p class="question"><strong>Question for the author</strong>[Specific, evidence-based question?]</p>
-      </article>
-    </div>
-  </section>
   <section aria-labelledby="evidence">
-    <div class="section-head"><div class="label">05 / Evidence &amp; scope</div><h2 id="evidence">What was verified.</h2></div>
+    <div class="section-head"><div class="label">07 / Evidence &amp; scope</div><h2 id="evidence">What was verified.</h2></div>
     <p>[Separate author-reported tests from independent checks; state unverified behavior and review coverage limits.]</p>
   </section>
 </main>
@@ -121,7 +136,7 @@
       if (!card.hidden) visible++;
     }
     for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.filter === risk));
-    result.textContent = visible + " of " + cards.length + " files";
+    result.textContent = visible + " of " + cards.length + " items";
   }
   for (const button of buttons) button.addEventListener("click", () => filter(button.dataset.filter));
   filter("all");

@@ -26,24 +26,42 @@ For a code review, prioritize actionable findings with evidence, impact and repr
 conditions; don't manufacture findings. A summary should explain intent, affected components,
 architectural consequences, scope and trade-offs, without implying a complete defect audit.
 
+When requirements comparison is requested, read the linked issue, plan or other agreed source;
+compare each relevant expectation with implementation evidence and identify gaps, limitations
+and unverified behavior. Cite the source and distinguish documented intent from actual behavior.
+If the source is missing or inaccessible, say so instead of inventing expectations.
+
+Assess project-wide architectural impact separately from issue acceptance: consider boundaries,
+state ownership, consistency, operations, reuse and future consumers where supported by evidence.
+An alternative may be architecturally valuable even if the issue forbids it. Identify the
+conflict and the product or architecture decision needed before implementation; do not silently
+change requirements or dismiss the option solely because of the issue.
+
 ## Optional HTML brief
 
 Copy [the template](../templates/diff-review.html) to the user-requested location. If unspecified,
 use session artifact storage; move it into the repository only when asked. Adapt it to the request:
 
-- Give an executive summary, impacted areas, architectural impact and evidence/limitations.
-  When file-by-file coverage is requested, include **every** changed file—including tests,
-  generated files and documentation—with a summary, low/medium/high review-priority label,
+- Give an executive summary, impacted areas, project-wide architectural trade-offs and
+  evidence/limitations. By default, group substantive risks and gaps by topic rather than
+  repeating one card per file; grade them high/medium/low, cite the relevant code and distinguish
+  verified defects from questions and trade-offs. When requirements comparison is requested,
+  add an expectation-versus-implementation section with source links and caveats.
+- When file-by-file coverage is requested instead, adapt the cards and labels to include **every**
+  changed file—including tests, generated files and documentation—with a summary, risk label,
   exact line link and a specific author question. Risk is judgment, not a confirmed defect.
 - If alternatives are requested, give 2–5 actionable pivots with affected areas, pros, cons,
   and rough net code change ranges. State the baseline, assumptions, included work and
-  uncertainty; do not imply estimates are measured or additive. Note changed product guarantees
-  and migration/consistency costs. Omit pivots when not requested.
-- Replace every placeholder, remove the illustrative card and unused optional sections, and
+  uncertainty; do not imply estimates are measured or additive. Note changed product guarantees,
+  conflicts with requirements and migration/consistency costs without discarding alternatives
+  for conflicting with the issue. Omit pivots when not requested.
+- Replace every placeholder, remove the illustrative card and unused optional sections, renumber
+  sections as needed, and
   preserve relevant user-supplied image references as requested. Escape untrusted PR text as
   HTML; never insert it as executable JavaScript or markup. Keep CSS and filtering script inline,
   no external runtime dependencies, and do not embed credentials or private data inadvertently.
-- Verify the inventory against the reviewed diff, line anchors against the pinned revision, and
+- Check coverage against the reviewed diff (including the full inventory when file-by-file is
+  requested), line anchors against the pinned revision, and
   links/claims against the evidence. Open the saved page and exercise all filters, including
   reset, and a narrow viewport. If browser validation is unavailable, state that explicitly.
 

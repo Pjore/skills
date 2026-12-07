@@ -1,7 +1,7 @@
 ---
 name: branch-and-pr
 description: "Repository-selected single or stacked PR workflow, diff and PR review, and review feedback. Use before the first commit for changes requiring a PR, when reviewing or summarizing a diff or PR, or when addressing PR review comments."
-version: "1.10.0"
+version: "1.11.0"
 category: workflow
 ---
 
