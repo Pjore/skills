@@ -29,6 +29,7 @@ Any agent tool that reads `.agents/skills/` (Claude Code, Cursor, Codex, GitHub 
 | [document-generation](.agents/skills/document-generation/SKILL.md) | Generate and validate DOCX, PDF, and spreadsheet documents with formatting-conscious helpers. |
 | [frontend-design](.agents/skills/frontend-design/SKILL.md) | Distinctive, production-grade frontend UI generation that avoids generic AI aesthetics. Sourced from [anthropics/skills](https://github.com/anthropics/skills), retains its original Apache-2.0 license (see `LICENSE.txt` in that skill's directory). |
 | [grilling](.agents/skills/grilling/SKILL.md) | Relentlessly stress-test plans and ideas through a decision tree, asking only questions whose prerequisites are settled. |
+| [interview-to-prd](.agents/skills/interview-to-prd/SKILL.md) | Top-down product discovery interviews, contradiction resolution, and an agreed PRD. |
 | [pi-harness](.agents/skills/pi-harness/SKILL.md) | Operate and troubleshoot the Agent Pi harness in Coder workspaces (tmux session, provider config, `/login`). |
 
 ## Devcontainer
