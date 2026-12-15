@@ -1,5 +1,5 @@
 ---
-name: agent-window
+name: agents-window
 description: Troubleshoot VS Code Agents window configuration, including conflicting built-in and repository skills.
 ---
 
