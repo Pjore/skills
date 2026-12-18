@@ -31,8 +31,9 @@ a stack. The bottom PR targets the trunk; each higher PR targets the preceding P
 Read applicable Home/workspace instructions, then the target repository's root and nested
 `AGENTS.md`. Use the repository-selected PR workflow before the first commit; if it selects
 this skill, use this procedure alone, not a second generic PR flow. Repository requirements
-constrain broader defaults and every path below. Use installed skills; dotagents installation
-or refresh is on explicit request only. Report a missing required skill instead of installing it.
+constrain broader defaults and every path below. Use installed skills; install or refresh them
+only on explicit request or through the repository's own preparation. Otherwise report a missing
+required skill instead of installing it.
 
 Use [GitHub CLI auth](references/github-auth.md) for HTTPS credential failures; never handle tokens manually.
 
