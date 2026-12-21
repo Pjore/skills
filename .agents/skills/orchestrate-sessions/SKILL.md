@@ -11,6 +11,9 @@ description: Coordinate implementation across multiple agent sessions when the u
    fewest independent, substantial assignments; do dependent work in
    sequence. Give each session exclusive ownership, acceptance checks and a
    stop condition. Assign shared dependencies and integration to one owner.
+   Name existing helpers that sessions must reuse in the interface. Keep
+   prompts to scope, interface, checks and report format; link source
+   requirements and guidance instead of restating them.
 3. Request one concise completion or blocker report: outcome, changed paths,
    checks, unresolved issues and necessary handoffs. Ask for details only
    when needed; avoid duplicate reports, repeated polling and automatic
@@ -19,10 +22,15 @@ description: Coordinate implementation across multiple agent sessions when the u
    synchronous waits or long work that blocks incoming messages. Handle
    queued reports before sending more work. Use short, batched handoffs.
 5. Assign exclusive ownership of shared browsers, services and mutable test
-   data. Budget CPU and memory; serialize costly checks when constrained.
+   data. When sessions share a checkout, the coordinator alone stages,
+   commits and changes Git state; sessions never stash, switch, reset, clean
+   or rebase it and take baselines from a separate worktree or base snapshot.
+   Budget CPU and memory; serialize costly checks when constrained.
    Integrate the combined result and validate requested end-to-end behavior
-   in logical chunks. Reuse valid check results; rerun only for changed
-   inputs or integration risk. Do not equate reports with acceptance.
+   in logical chunks. Review handoffs by changed-path inventory and
+   production or interface diffs before test detail. Reuse valid check
+   results; rerun only for changed inputs or integration risk. Do not equate
+   reports with acceptance.
 6. On cancellation, stop or instruct active sessions to stop, cancel pending
    work where supported and verify statuses. Report unconfirmed stops and
    preserve uncommitted work.
