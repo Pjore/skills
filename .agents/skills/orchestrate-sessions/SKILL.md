@@ -7,10 +7,16 @@ description: Coordinate implementation across multiple agent sessions when the u
 
 1. Honor the requested session mechanism and model or mode. Verify the actual
    configuration from session metadata; report what cannot be verified.
-2. Resolve prerequisites and shared interfaces before dispatch. Use the
-   fewest independent, substantial assignments; do dependent work in
-   sequence. Give each session exclusive ownership, acceptance checks and a
-   stop condition. Assign shared dependencies and integration to one owner.
+   Otherwise choose the least costly model adequate for each bounded
+   assignment; use stronger reasoning where it resolves a real cross-layer
+   risk.
+2. Resolve prerequisites and shared interfaces before dispatch, and
+   preflight shared fixtures and infrastructure with a short probe. Use the
+   fewest independent, substantial assignments; handle prerequisite probes
+   and work that is not independently substantial in one session, and do
+   dependent work in sequence. Give each session exclusive ownership,
+   acceptance checks and a stop condition. Assign shared dependencies,
+   wiring, generated artifacts and integration to one owner.
    Name existing helpers that sessions must reuse in the interface. Keep
    prompts to scope, interface, checks and report format; link source
    requirements and guidance instead of restating them.
@@ -18,6 +24,8 @@ description: Coordinate implementation across multiple agent sessions when the u
    checks, unresolved issues and necessary handoffs. Ask for details only
    when needed; avoid duplicate reports, repeated polling and automatic
    message-limit extensions. Do not relay stale reports as current results.
+   At milestones, record session IDs and usage totals so child sessions and
+   inline reviews are counted once.
 4. After dispatch, keep the coordinator available for reports; avoid
    synchronous waits or long work that blocks incoming messages. Handle
    queued reports before sending more work. Use short, batched handoffs.
@@ -28,9 +36,10 @@ description: Coordinate implementation across multiple agent sessions when the u
    Budget CPU and memory; serialize costly checks when constrained.
    Integrate the combined result and validate requested end-to-end behavior
    in logical chunks. Review handoffs by changed-path inventory and
-   production or interface diffs before test detail. Reuse valid check
-   results; rerun only for changed inputs or integration risk. Do not equate
-   reports with acceptance.
+   production or interface diffs before test detail. Publish review and
+   check results against the exact commit SHA they cover. Reuse valid
+   results; after integration, rerun only for changed inputs or integration
+   risk. Do not equate reports with acceptance.
 6. On cancellation, stop or instruct active sessions to stop, cancel pending
    work where supported and verify statuses. Report unconfirmed stops and
    preserve uncommitted work.
