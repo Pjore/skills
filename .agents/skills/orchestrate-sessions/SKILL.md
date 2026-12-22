@@ -17,6 +17,12 @@ description: Coordinate implementation across multiple agent sessions when the u
    dependent work in sequence. Give each session exclusive ownership,
    acceptance checks and a stop condition. Assign shared dependencies,
    wiring, generated artifacts and integration to one owner.
+   Before delegating implementation in a worktree, record its intended base
+   commit and verify `git -C <worktree> rev-parse HEAD` matches it. For
+   stacked work, use the parent PR's current head SHA, not an assumed trunk
+   branch. If the SHA differs or cannot be verified, hold dispatch, report
+   the expected and actual SHA (or verification error), correct or recreate
+   the worktree, and verify again.
    Name existing helpers that sessions must reuse in the interface. Keep
    prompts to scope, interface, checks and report format; link source
    requirements and guidance instead of restating them.
