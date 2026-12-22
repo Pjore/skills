@@ -21,6 +21,8 @@ only when asked for a standalone page.
    revision and say so. Report missing evidence, author-reported tests versus independently run
    checks, and any limits in checks or diff coverage. Do not equate approval with implementation
    success or infer passing checks from missing results.
+4. State the reviewed head SHA with published results. If the head moves afterward, review the
+   changes since that SHA before relying on the earlier review.
 
 For a code review, prioritize actionable findings with evidence, impact and reproducible
 conditions; don't manufacture findings. A summary should explain intent, affected components,
